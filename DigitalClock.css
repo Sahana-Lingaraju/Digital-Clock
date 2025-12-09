@@ -1,0 +1,135 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  overflow: hidden;
+
+  /* 🌄 Background image */
+  background: url("./download.jpeg") no-repeat center center fixed;
+  background-size: cover;
+  color: #004b87;
+}
+
+/* Light overlay for readability */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(2px);
+  z-index: 0;
+}
+
+.clock-wrapper {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  text-align: center;
+  z-index: 1;
+  gap: 30px;
+  padding: 40px;
+}
+
+/* AM/PM label */
+#ampm {
+  position: absolute;
+  top: 100px;
+  right: 100px;
+  font-size: 40px;
+  font-weight: bold;
+  color: #004b87;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* Bigger containers */
+.container {
+  flex: 1;
+  height: 85%;
+  border-radius: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Make numbers large */
+.time-value {
+  font-size: 20vw;
+  font-weight: 700;
+  color: #004b87;
+  text-shadow: 0 0 10px rgba(0, 75, 135, 0.15);
+}
+
+#label {
+  font-size: 2vw;
+  margin-top: 15px;
+  color: #005fa3;
+  opacity: 0.8;
+}
+
+/* 📱 Tablet View */
+@media (max-width: 900px) {
+  .clock-wrapper {
+    flex-direction: column;
+    padding: 30px;
+  }
+
+  .container {
+    width: 90%;
+    height: 40%;
+    border-radius: 25px;
+  }
+
+  .time-value {
+    font-size: 25vw;
+  }
+
+  #label {
+    font-size: 4vw;
+  }
+
+  #ampm {
+    font-size: 28px;
+    top: 40px;
+    right: 40px;
+  }
+}
+
+/* 📱 Mobile View */
+@media (max-width: 480px) {
+  .container {
+    width: 95%;
+    height: 35%;
+  }
+
+  .time-value {
+    font-size: 28vw;
+  }
+
+  #label {
+    font-size: 5vw;
+  }
+
+  #ampm {
+    font-size: 20px;
+    top: 25px;
+    right: 25px;
+  }
+}
